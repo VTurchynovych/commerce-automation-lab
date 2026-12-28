@@ -1,0 +1,16 @@
+const fs=require('node:fs'),path=require('node:path'),a=require('node:assert/strict');
+const text=fs.readFileSync(path.join(__dirname,'lead-routing.json'),'utf8').replace(/\r\n/g,'\n');
+a.equal(require('node:crypto').createHash('sha256').update(text).digest('hex').toUpperCase(),'E8934EB109D24C88B4E1DBF1D226A81850E4F8F584175AAE5D04DC7195845192');
+const wf=JSON.parse(text),nodes=wf.nodes;
+a.equal(wf.active,false);
+for(let i=0;i<3;i++) a.equal(wf.connections[nodes[i].name].main[0][0].node,nodes[i+1].name);
+const run=(idx,items=[])=>new Function('$input',nodes[idx].parameters.jsCode)({all:()=>items});
+const inputs=run(1),checked=run(2,inputs),results=run(3,checked).map(e=>e.json);
+a.equal(inputs.length,10);
+a.deepEqual(results.map(e=>e.result),['draft','skip','stop','review','hold','reconcile','route','draft','hold','hold']);
+a.deepEqual(run(2,inputs),checked);
+const test=arr=>run(2,arr.map((r,i)=>({json:{...inputs[0].json,id:'T'+i,lead:'P'+i,...r}}))).map(e=>e.json.result);
+a.deepEqual(test([{id:''},{permission:null},{score:.84},{score:1.04},{slot:'07:00'},{source:'unknown'},{intent:'bad'},{score:.85}]),['hold','stop','review','review','hold','hold','review','draft']);
+a.deepEqual(test([{slot:'10:30'},{slot:'10:30'},{lead:'P0',slot:'10:00'}]),['reconcile','hold','hold']);
+a.deepEqual(results,JSON.parse(fs.readFileSync(path.join(__dirname,'lead-results.json'),'utf8')));
+console.log('10/10 fixture results, 11/11 boundary checks passed, 0 external actions');

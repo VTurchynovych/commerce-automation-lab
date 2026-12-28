@@ -1,2 +1,50 @@
-# commerce-automation-lab
-Interactive stock reconciliation, catalog QA and lead routing with synthetic data. English and Polish.
+# Commerce automation lab
+
+**Vladyslav Turchynovych** · E-commerce operations, ERP reconciliation and workflow testing  
+[LinkedIn](https://www.linkedin.com/in/vladyslav-turchynovych-65a797256/) · [Po polsku](#po-polsku)
+
+Two small, reproducible examples of how I approach operational exceptions. I use Codex and Claude Code in my work. These examples were prepared with AI assistance. All data is fictional. No company code, customer records, credentials or live connections are included.
+
+## Inventory reconciliation
+
+Download [stock.html](stock.html) and open it in a browser. Switch between English and Polish, filter the table and select a row. The page processes text locally. It accepts simple unquoted two-column exports with a `sku,qty` header and whole, non-negative quantities. It does not update a store.
+
+| Check | Result in the sample | Decision |
+|---|---|---|
+| 13 distinct SKUs | 7 agree, 2 overstated, 1 understated, 3 unresolved | Investigate mismatches separately |
+| BAG-02 | The store offers 6 units while the ERP shows zero | Preview the change. Excess falls from 8 to 2 across the catalog |
+| POT-06 | The ERP has 5 and 3, the store shows 8 | Hold until the warehouse identifiers can be verified |
+
+The [expected CSV](expected.csv) shows the starting state. Excess is the sum of positive differences only. A lower store quantity on another SKU does not offset overselling.
+
+## Lead routing and calendar conflicts
+
+Read the [ten outcomes](lead-results.json) or inspect the [n8n workflow](lead-routing.json). Only two leads reach the draft stage. A repeated event is skipped. A conflicting event, an occupied slot and an uncertain calendar response each need a different decision.
+
+| Input | Expected action |
+|---|---|
+| Identical form submitted twice | Skip the replay |
+| Caller has no contact permission | Stop without sending |
+| Lead already has a slot | Hold for review |
+| Calendar times out at 10:30 | Hold that slot and reconcile before retrying |
+
+The manual workflow uses simulated classification scores and calendar responses. It keeps state for one execution. It does not call an AI model, book appointments or send messages. The Code nodes have been tested offline in Node.js. Import and execution in n8n itself remain unverified. A live implementation would need shared persistent state, concurrency controls and a real calendar readback.
+
+## Run the checks
+
+Use a local copy of this repository with Node.js 20 or newer. No packages or API keys are needed. Read the source before running the checks. The scripts execute the local example code.
+
+```sh
+node test-stock.cjs
+node test-routing.cjs
+```
+
+The stock test checks totals, malformed data, ambiguous records and the CSV report. The routing test covers ten example events and eleven boundary cases, including a simulated timeout. The sample checks read local files only.
+
+## Po polsku
+
+W pracy z danymi produktowymi sprawdzam, co można bezpiecznie poprawić, a które przypadki wymagają decyzji człowieka. Oba przykłady korzystają z fikcyjnych danych.
+
+**Stany magazynowe.** Pobierz [plik demonstracyjny](stock.html), otwórz go w przeglądarce i wybierz PL. Wybierz BAG-02 i sprawdź podgląd korekty. Następnie otwórz POT-06. Dwa wiersze z tym samym SKU wymagają sprawdzenia magazynów, nawet gdy suma sztuk zgadza się ze sklepem.
+
+**Obsługa zapytań.** [Wyniki symulacji](lead-results.json) pokazują, jak odróżnić powtórzenie formularza od zmiany jego treści i jak zareagować na brak odpowiedzi kalendarza. Kod przetestowano lokalnie w Node.js. Import do n8n wymaga jeszcze sprawdzenia.

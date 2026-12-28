@@ -1,0 +1,115 @@
+{
+  "name": "Lead triage and slot checks — simulation only",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Run demo",
+      "id": "8e5ccd34-fe3c-47ac-8bd5-9436e39a5200",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        260
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Ten sample events",
+      "id": "966627e8-e262-45cf-b2ac-047219d96136",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        260
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const inputs=[\n  ['FORM-01','lead-A','web form',true,'quote',0.96,'09:00'],\n  ['FORM-01','lead-A','web form',true,'quote',0.96,'09:00'],\n  ['CALL-02','lead-B','missed call',false,'quote',0.91,'09:30'],\n  ['FORM-03','lead-C','web form',true,'uncertain',0.41,'10:00'],\n  ['CALL-04','lead-D','missed call',true,'quote',0.93,'09:00'],\n  ['FORM-05','lead-E','web form',true,'quote',0.95,'10:30'],\n  ['FORM-06','lead-F','web form',true,'support',0.98,'10:00'],\n  ['FORM-07','lead-G','web form',true,'quote',0.98,'09:30'],\n  ['CALL-08','lead-G','missed call',true,'quote',0.99,'10:00'],\n  ['FORM-05','lead-E','web form',true,'quote',0.95,'10:00']\n];\nreturn inputs.map(([id,lead,source,permission,intent,score,slot])=>({json:{id,lead,source,permission,intent,score,slot}}));"
+      }
+    },
+    {
+      "name": "Check repeats and slots",
+      "id": "543e7a5c-b198-457c-9f7f-cd68c73210e7",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        260
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Sample data only. Replace the in-memory maps with durable storage before deployment.\nconst seen=new Map(), reserved=new Set(), reviewed=new Set();\nconst open=new Set(['09:00','09:30','10:00','10:30']);\nconst allowed=new Set(['quote','support']);\nconst out=[];\nfor(const {json:r} of $input.all()){\n  let result,reason;\n  const fingerprint=JSON.stringify([r.lead,r.source,r.permission,r.intent,r.score,r.slot]);\n  if(!r.id||!r.lead||!['web form','missed call'].includes(r.source)){\n    result='hold'; reason='missing or invalid key';\n  } else if(seen.has(r.id)){\n    const match=seen.get(r.id)===fingerprint;\n    result=match?'skip':'hold';\n    reason=match?'duplicate event':'changed payload on repeat';\n  } else {\n    seen.set(r.id,fingerprint);\n    if(r.permission!==true){result='stop';reason='no permission to contact'}\n    else if(!allowed.has(r.intent)||!Number.isFinite(r.score)||r.score<0.85||r.score>1){\n      result='review';reason='uncertain classification';\n    } else if(r.intent==='support'){result='route';reason='support queue'}\n    else if(reviewed.has(r.lead)){result='hold';reason='existing lead already in progress'}\n    else if(!open.has(r.slot)||reserved.has(r.slot)){result='hold';reason='request another time'}\n    else if(r.slot==='10:30'){\n      // Simulated timeout. Treat the slot and lead as pending until checked.\n      reserved.add(r.slot);reviewed.add(r.lead);\n      result='reconcile';reason='calendar response missing';\n    }else{\n      reserved.add(r.slot);reviewed.add(r.lead);\n      result='draft';reason='mock slot held, no message sent';\n    }\n  }\n  out.push({json:{...r,result,reason}});\n}\nreturn out;"
+      }
+    },
+    {
+      "name": "Verify expected outcomes",
+      "id": "67d3e847-7222-48b1-bb22-fe151bdb2c9b",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        260
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Acceptance check for the ten supplied fixtures only.\nconst rows=$input.all().map(x=>x.json);\nconst expected=['draft','skip','stop','review','hold','reconcile','route','draft','hold','hold'];\nif(rows.length!==expected.length || rows.some((r,i)=>r.result!==expected[i]))throw Error('Unexpected outcome in sample');\nconst tentative=rows.filter(r=>r.result==='draft'||r.result==='reconcile');\nfor(const key of ['slot','lead'])if(new Set(tentative.map(r=>r[key])).size!==tentative.length)throw Error('Duplicate '+key);\nif(tentative.some(r=>r.permission!==true||r.score<0.85||r.intent!=='quote'))throw Error('Unexpected tentative hold');\nreturn rows.map(r=>({json:{event:r.id,source:r.source,slot:r.slot,result:r.result,reason:r.reason}}));"
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Offline prototype · no actions outside this workflow\nTen fictional events. AI scores and calendar responses are fixtures. The 10:30 slot simulates a timeout. Slot holds live for one execution only. No credentials, real bookings or messages.\n\nVladyslav Turchynovych • AI-assisted work sample",
+        "height": 188,
+        "width": 904,
+        "color": 4
+      },
+      "name": "Scope",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "id": "e95e12b0-bab0-4809-8ffd-d3e4fc5da371",
+      "position": [
+        -20,
+        -8
+      ]
+    }
+  ],
+  "connections": {
+    "Run demo": {
+      "main": [
+        [
+          {
+            "node": "Ten sample events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ten sample events": {
+      "main": [
+        [
+          {
+            "node": "Check repeats and slots",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check repeats and slots": {
+      "main": [
+        [
+          {
+            "node": "Verify expected outcomes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}

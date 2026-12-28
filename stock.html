@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Stock review — Vladyslav Turchynovych</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142e33;background:#f6f7f3;font:15px/1.5 'Segoe UI',Arial,sans-serif;--dark:#102e33;--green:#066c59;--line:#d5dfda;--ink:#506968;--over:#ae381c;--caution:#906012}
+header{background:var(--dark);color:white}main,.shell{width:min(1140px,93%);margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 0;border-bottom:1px solid #ffffff2b}
+.title{display:flex;gap:13px;align-items:center;line-height:1.28}.logo{display:flex;align-items:end;gap:3px;height:26px;transform:skewX(-11deg);margin:0 6px 0 3px}.logo i{width:7px;background:#a0e8bc}.logo i:nth-child(1){height:19px}.logo i:nth-child(2){height:25px}.logo i:nth-child(3){height:12px}
+.sub{font-size:12px;color:#bfceca}button,select,textarea,input{font:inherit;color:inherit}button{cursor:pointer;background:white;font-weight:600;border:1px solid var(--line);border-radius:8px;font-size:13px;padding:9px 14px;line-height:1.28;transition:background .12s}
+button:hover{background:#edf1ed}button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e6a543;outline-offset:3px}
+#language{display:flex;gap:2px}#language button{border:0;background:transparent;color:#bad3cf;padding:8px 11px}#language button[aria-pressed=true]{color:white;background:#315553}
+.hero{display:flex;align-items:center;justify-content:space-between;padding:27px 0 32px;gap:22px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3vw,40px);font-weight:620;letter-spacing:-1.3px;line-height:1.16;margin-bottom:9px}
+.hero p{color:#c6d9d4;max-width:680px}.primary{background:#abefbf;border-color:#abefbf;color:#10372e;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 17px;font-size:14px}.primary:hover{background:#d5fbe1}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);margin:22px 0 18px;gap:14px}.tile{background:white;border:1px solid var(--line);border-radius:12px;padding:15px 19px 16px}.tile b{font-size:34px;font-weight:640;letter-spacing:-1px;line-height:1.3;font-variant-numeric:tabular-nums}.tile h3,.kicker{color:var(--ink);font-weight:600;font-size:13px}.tile p{font-size:13px;color:var(--ink)}.tile:nth-child(2) b{color:var(--over)}.tile:nth-child(3) b{color:var(--caution)}.tile:nth-child(4) b{color:var(--green)}
+.source,article,aside{border-radius:12px;border:1px solid var(--line);background:#fff;overflow:hidden}
+.source{margin-bottom:20px}.source summary{font-weight:600;font-size:14px;cursor:pointer;padding:12px 18px;background:#edf3ef}.source summary span:nth-child(2){float:right;font-weight:400;font-size:13px;color:var(--ink)}.source>div{padding:15px 19px}.source p{font-size:14px;margin-bottom:12px;color:var(--ink)}.inputs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+label{font-weight:600;font-size:14px}.inputs textarea{display:block;width:100%;margin:6px 0 12px;border-radius:6px;border:1px solid var(--line);font:13px/1.5 Consolas,monospace;padding:10px;background:#fafbf9;min-height:145px;resize:vertical;white-space:pre}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.run{background:var(--green);border-color:var(--green);color:white}.run:hover{background:#07584a}
+#notice{font-size:14px;color:var(--over)}#notice[data-ok=true]{color:var(--green)}
+.grid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(270px,1fr);gap:18px;align-items:start}
+h2{font-size:19px;font-weight:650;letter-spacing:-.3px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;padding:16px 18px 13px}.tabs{display:flex;gap:4px;flex-wrap:wrap}.tabs button{border:1px solid transparent;padding:7px 10px;color:var(--ink)}.tabs button[aria-pressed=true]{background:#e2f1e8;color:var(--green);border-color:#bcdaca}
+.scroll{overflow:auto;max-height:461px}table{border-collapse:separate;border-spacing:0;font-size:14px;width:100%;font-variant-numeric:tabular-nums}th{position:sticky;top:0;background:#f4f6f3;text-align:left;color:var(--ink);font-weight:600;font-size:12px;white-space:nowrap;padding:9px 10px;border-block:1px solid var(--line)}
+th:first-child,td:first-child{padding-left:17px}td{padding:12px 10px;border-bottom:1px solid #e7ece9;white-space:nowrap}td:last-child{padding-right:17px}tr:last-child td{border-bottom:0}td:nth-child(n+2):nth-child(-n+4),th:nth-child(n+2):nth-child(-n+4){text-align:right}
+tbody tr[data-id]{cursor:pointer}tr.selected{background:#f0f8f2}tr.selected td:first-child{box-shadow:inset 4px 0 var(--green)}
+tbody tr[data-id]:hover{background:#f0f6f4}.sku{border:0;background:transparent;padding:0 2px;color:#114843;font:600 14px 'Segoe UI',sans-serif}.sku:hover{text-decoration:underline}
+.flag{display:inline-flex;font-size:12px;align-items:center;gap:6px;padding:3px 8px;border-radius:5px;font-weight:600}.flag:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}.over{background:#fcece6;color:var(--over)}.under{background:#eaf1f8;color:#285d8c}.hold{background:#fbf1d9;color:var(--caution)}.ok{background:#e4f4eb;color:var(--green)}
+.plus{color:var(--over);font-weight:700}.minus{color:#285d8c;font-weight:650}.hint{padding:12px 18px;color:var(--ink);font-size:12px;border-top:1px solid var(--line)}
+aside{padding:18px 20px 21px}#key{font-size:24px;margin:6px 0}.plot{margin:20px 0 18px}.bar{height:10px;background:#e8efeb;border-radius:3px;overflow:hidden;margin:5px 0 11px}.bar i{display:block;height:100%;background:#116b5e}.bar.alt i{background:#526c82}.bar.alt.high i{background:#c75935}.row{display:flex;justify-content:space-between;gap:8px;font-size:13px}.row b{font-variant-numeric:tabular-nums}
+aside p{font-size:14px;color:#344f50}aside h3{margin:15px 0 6px;line-height:1.3;font-size:14px}#scenario{width:100%;margin-top:17px;white-space:normal;text-align:center;padding:11px 8px}
+[hidden]{display:none!important}.line{margin:20px auto;color:var(--ink);font-size:13px;display:flex;align-items:baseline;gap:12px;justify-content:space-between;border-top:1px solid var(--line);padding:17px 0 8px;flex-wrap:wrap}.line p{max-width:750px}
+@media(max-width:950px){.grid{grid-template-columns:1fr}.summary{grid-template-columns:repeat(2,1fr)}aside{display:grid;grid-template-columns:1fr 1.2fr;gap:18px}aside h3:first-child{margin-top:0}}@media(max-width:650px){body{font-size:14px}.hero{align-items:flex-start;flex-direction:column;padding:21px 0;gap:15px}.summary{gap:8px;margin:14px 0}.tile{padding:10px 12px}.tile b{font-size:26px}.source summary span:nth-child(2){display:none}.inputs,aside{display:block}.toolbar{padding:12px;gap:8px}.tabs button{padding:6px 8px;font-size:12px}th,td{padding:9px 6px}.sku{font-size:13px}th:first-child,td:first-child{padding-left:10px}td:last-child{padding-right:9px}.title b{font-size:14px}#language button{padding:7px 9px}.sub{font-size:11px}.flag{font-size:11px}aside h3:first-child{margin-top:10px}.line{margin-top:14px}}
+</style></head>
+<body><header><div class="shell">
+<div class="top"><div class="title"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span><div><b>Vladyslav Turchynovych</b><div class="sub" data-t="sub"></div></div></div><div id="language"><button id="en" lang="en">EN</button><button id="pl" lang="pl">PL</button></div></div>
+<div class="hero"><div><h1 data-t="heading"></h1><p data-t="lead"></p></div><button id="export" class="primary"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 1v12M5 8l5 5 5-5M2 13v5h16v-5"/></svg><span data-t="download"></span></button></div></div></header>
+<main><div class="summary" id="stats" aria-live="polite"></div>
+<details class="source" id="source"><summary><span data-t="compare"></span><span id="sourceCount"></span></summary><div>
+<p data-t="how"></p><div class="inputs"><label><span data-t="erp"></span><textarea rows="7" spellcheck="false" id="erp"></textarea></label><label><span data-t="shop"></span><textarea rows="7" spellcheck="false" id="shop"></textarea></label></div>
+<div class="actions"><button id="run" class="run" data-t="run"></button><button id="reset" data-t="reset"></button><span id="notice" role="status"></span></div></div></details>
+<div class="grid"><article><div class="toolbar"><h2 data-t="results"></h2><div class="tabs" id="filters"></div></div>
+<div class="scroll"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div><div class="hint" data-t="hint"></div></article>
+<aside id="panel" tabindex="-1"><div><div class="kicker" data-t="detail"></div><h2 id="key"></h2><div id="status"></div><div class="plot" id="plot"></div></div><div><h3 data-t="why"></h3><p id="reason"></p><h3 data-t="action"></h3><p id="action"></p><button id="scenario" class="run" hidden></button></div></aside></div>
+<footer class="line"><p data-t="note"></p><span>Codex &amp; Claude Code <span aria-hidden="true">/</span> <span data-t="tools"></span></span></footer>
+</main><script>
+"use strict";
+const sampleA='sku,qty\nMUG-01,18\nBAG-02,0\nLAMP-03,7\nPEN-04,24\nBOX-05,10\nPOT-06,5\nPOT-06,3\nMAT-07,4\nCUP-08,9\nRACK-09,14\nCARD-10,0\nVASE-11,6\nKIT-12,9';
+const sampleB='sku,qty\nMUG-01,18\nBAG-02,6\nLAMP-03,4\nPEN-04,24\nBOX-05,12\nPOT-06,8\nCUP-08,9\nRACK-09,14\nCARD-10,0\nVASE-11,6\nKIT-12,9\nJAR-13,3';
+const parse=(s,src)=>{
+ const lines=s.replace(/^\uFEFF/,'').trim().split(/\r?\n/);
+ const fail=(type,num)=>{throw {src,type,num}};
+ if(lines.length>2001)fail('max',2001);
+ if(!/^sku[,;]qty$/i.test(lines[0].trim()))fail('header',1);
+ const sep=lines[0].trim()[3], map=new Map();
+ lines.slice(1).forEach((line,i)=>{
+  if(!line.trim())return;
+  const fields=line.split(sep).map(x=>x.trim());
+  if(fields.length!==2||!/^[a-zA-Z0-9][a-zA-Z0-9._/-]{0,39}$/.test(fields[0])||!/^\d{1,8}$/.test(fields[1]))fail('invalid',i+2);
+  let [sku,q]=fields;
+  if(!map.has(sku))map.set(sku,[]);
+  map.get(sku).push(Number(q));
+ });
+ if(!map.size)fail('empty',2);
+ return map;
+};
+const priority={over:0,under:1,duplicate:2,shopOnly:3,erpOnly:4,ok:5};
+const diff=(a,b)=>Array.from(new Set([...a.keys(),...b.keys()])).map(sku=>{
+ const x=a.get(sku)||[],y=b.get(sku)||[],gap=x.length===1&&y.length===1?y[0]-x[0]:null;
+ const type=x.length>1||y.length>1?'duplicate':!x.length?'shopOnly':!y.length?'erpOnly':gap>0?'over':gap<0?'under':'ok';
+ return {sku,x,y,gap,type,category:gap===null?'hold':type==='ok'?'ok':'mismatch'};
+}).sort((u,v)=>priority[u.type]-priority[v.type]||(Math.abs(v.gap)-Math.abs(u.gap))||u.sku.localeCompare(v.sku,'en'));
+const check=(one,two)=>diff(parse(one,'ERP'),parse(two,'Shop'));
+function counts(list){return [list.length,list.reduce((a,r)=>a+Math.max(0,r.gap||0),0),list.filter(r=>r.category==='hold').length,list.filter(r=>r.type==='ok').length]}
+function corrected(source,record){
+ if(record.category!=='mismatch')throw Error('No safe preview');
+ return source.split(/\r?\n/).map((l,i)=>i&&l.split(/[,;]/)[0].trim()===record.sku?record.sku+source.trim().split(/\r?\n/)[0].trim()[3]+record.x[0]:l).join('\n')
+}
+function csv(list){return '\uFEFF'+[['sku','erp_qty_rows','shop_qty_rows','shop_minus_erp','result'],...list.map(r=>[r.sku,r.x.join(' | '),r.y.join(' | '),r.gap??'',r.type])].map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n'}
+const langPack={
+en:{
+sub:"Portfolio demo  /  Inventory operations",heading:"Is the store promising too much?",lead:"Compare sellable stock in the ERP with quantities listed online. Select a row to investigate, then preview a correction.",download:"Export review CSV",compare:"Inspect or change the two exports",how:"Use a short sample without personal or confidential data. Enter sku,qty or sku;qty and up to 2,000 rows per file. Use letters A–Z, digits, dot, slash, dash or underscore. Start each SKU with a letter or digit. Matching is case-sensitive. Quantities must be whole numbers from 0 to 99,999,999. No quoted fields.",erp:"ERP · available to sell",shop:"Store · listed for sale",run:"Compare exports",reset:"Restore sample",results:"Stock by SKU",hint:"Difference = store minus ERP. Missing or duplicate records are excluded from unit totals.",detail:"Selected SKU",why:"What happened",action:"Next check",note:"Fictional stock data. Everything runs in this tab. The preview changes only a local copy. No store updates or uploads.",tools:"workflow tools",initial:"Sample data",custom:"Custom input",rows:"rows",metrics:["Unique SKUs","Excess units listed","Review needed","Exact matches"],desc:["Across both files","Store above available stock","Missing or duplicate SKUs","Same SKU and quantity"],filters:["All","Differences","Review","Matched"],cols:["SKU","ERP","Store","Difference","Result"],over:"Too high",under:"Too low",ok:"Matched",duplicate:"Duplicate SKU",erpOnly:"ERP only",shopOnly:"Store only",preview:"Preview store quantity",changed:"Preview active",undo:"Undo preview",apply:"Results updated.",dirty:"Inputs changed. Compare again to update the results.",none:"No items in this view.",max:"Too many rows.",invalid:"Check the SKU, separator and whole quantity.",header:"Expected sku,qty or sku;qty as the first line.",empty:"At least one data row is required.",line:"line",unmatched:"No single quantity to compare",info:{
+ over:["The store lists more units than the ERP has available. A customer could order stock that cannot be shipped.","Check reservations and the last successful sync. If the ERP snapshot is current, preview a lower listing quantity."],
+ under:["The store lists fewer units than the ERP shows as available.","Check for a channel buffer or reserved units before increasing availability."],
+ duplicate:["At least one export repeats this SKU. Adding the rows could double-count stock.","Identify the warehouse and variant for each row. Agree on a unique key before comparing quantities."],
+ erpOnly:["This SKU has stock data in the ERP but no matching listing in the store export.","Check whether the product belongs in this channel and whether the export includes inactive listings."],
+ shopOnly:["A listing has no matching ERP record. The available quantity is unknown.","Verify the SKU mapping and export scope. A missing record does not mean zero."],
+ ok:["Each file has one record for this SKU and the quantities agree.","No quantity change is indicated. Customer-facing availability needs a separate storefront check."]}},
+pl:{
+sub:"Przykład pracy  /  Kontrola stanów magazynowych",heading:"Czy sklep oferuje za dużo sztuk?",lead:"Porównaj stan dostępny w ERP z ofertą sklepu. Wybierz wiersz, sprawdź przyczynę różnicy i zobacz, co zmieni korekta.",download:"Pobierz raport CSV",compare:"Sprawdź lub zmień dane wejściowe",how:"Wklej próbkę bez danych osobowych i poufnych. Pierwszy wiersz to sku,qty lub sku;qty. Maksymalnie 2000 wierszy danych w pliku. Kod zaczyna się literą lub cyfrą. Dozwolone znaki to A–Z, a–z, cyfry, kropka, ukośnik, myślnik i podkreślenie. Wielkość liter ma znaczenie. Ilość od 0 do 99 999 999 sztuk, bez ułamków. Nie używaj cudzysłowów.",erp:"ERP · dostępne do sprzedaży",shop:"Sklep · wystawione sztuki",run:"Porównaj dane",reset:"Przywróć przykład",results:"Stany według SKU",hint:"Różnica = sklep minus ERP. Pozycje z brakami i duplikatami pomijam w sumie nadwyżek.",detail:"Wybrany kod SKU",why:"Co się stało",action:"Co sprawdzić",note:"Dane przykładowe są fikcyjne. Porównanie i podgląd korekty działają lokalnie w tej karcie. Dane nie są wysyłane, a sklep pozostaje bez zmian.",tools:"narzędzia pracy",initial:"Przykład",custom:"Własne dane",rows:"wierszy",metrics:["Unikalne SKU","Nadwyżka w sklepie","Do wyjaśnienia","Zgodne pozycje"],desc:["Łącznie w obu plikach","Sztuki ponad stan ERP","Brak lub duplikat SKU","Ten sam kod i ilość"],filters:["Wszystkie","Różnice","Sprawdź","Zgodne"],cols:["SKU","ERP","Sklep","Różnica","Wynik"],over:"Za dużo",under:"Za mało",ok:"Zgodne",duplicate:"Duplikat SKU",erpOnly:"Tylko ERP",shopOnly:"Tylko sklep",preview:"Podgląd korekty w sklepie",changed:"Podgląd korekty",undo:"Cofnij podgląd",apply:"Wyniki zaktualizowane.",dirty:"Dane zmienione. Porównaj ponownie, aby odświeżyć wyniki.",none:"Brak pozycji w tej grupie.",max:"Za dużo wierszy.",invalid:"Sprawdź kod, separator i liczbę sztuk.",header:"W pierwszym wierszu wpisz sku,qty lub sku;qty.",empty:"Dodaj przynajmniej jeden wiersz danych.",line:"wiersz",unmatched:"Brak jednoznacznego porównania",info:{
+ over:["Sklep oferuje więcej sztuk, niż wynosi dostępny stan w ERP. Klient może kupić produkt, którego nie da się wysłać.","Sprawdź rezerwacje i czas ostatniej synchronizacji. Jeśli stan ERP jest aktualny, zobacz podgląd korekty."],
+ under:["Sklep pokazuje mniej sztuk, niż jest dostępnych w ERP.","Przed zwiększeniem stanu sprawdź bufor bezpieczeństwa i rezerwacje dla innych kanałów."],
+ duplicate:["Ten sam kod powtarza się w co najmniej jednym pliku. Zsumowanie wierszy może zawyżyć stan.","Sprawdź magazyn i wariant w każdym wierszu. Ustal jednoznaczny klucz, zanim porównasz ilości."],
+ erpOnly:["Pozycja występuje w ERP, ale nie ma jej w eksporcie sklepu.","Sprawdź, czy produkt powinien być w tym kanale i czy eksport obejmuje nieaktywne oferty."],
+ shopOnly:["W sklepie jest oferta bez odpowiednika w ERP. Nie wiadomo, ile sztuk jest dostępnych.","Sprawdź przypisanie SKU i zakres eksportu. Brak rekordu nie oznacza zera."],
+ ok:["W obu plikach jest dokładnie jeden wiersz z tym kodem i tą samą liczbą sztuk.","Nie ma podstaw do zmiany ilości. Dostępność produktu dla klienta trzeba sprawdzić oddzielnie."]}}};
+const $=id=>document.getElementById(id);
+const mk=(tag,txt,cls)=>{let n=document.createElement(tag);if(txt!=null)n.textContent=txt;if(cls)n.className=cls;return n};
+const fill=(id,...items)=>$(id).replaceChildren(...items);
+let lang='en',t=langPack.en,selection='',mode=0,prev=null,changes=false,error=null,updated=false,records=[],a='',b='';
+const groups=['all','mismatch','hold','ok'];
+function label(r){return mk('span',t[r.type],'flag '+(r.category==='hold'?'hold':r.type))}
+function detail(r){
+ $('panel').hidden=!r;if(!r)return;
+ $('key').textContent=r.sku;fill('status',label(r));$('reason').textContent=t.info[r.type][0];$('action').textContent=t.info[r.type][1];
+ fill('plot');
+ if(r.gap!==null){
+ const m=Math.max(...r.x,...r.y,1);
+ for(let [i,v] of [r.x[0],r.y[0]].entries()){
+ const row=mk('div',null,'row');row.append(mk('span',i?t.shop:t.erp),mk('b',v));
+ const bar=mk('div',null,'bar'+(i?' alt':'')+(r.gap>0?' high':'')),el=mk('i');el.style.width=(100*v/m)+'%';bar.append(el);$('plot').append(row,bar)
+ }
+ }else{
+ for(let [i,v] of [r.x,r.y].entries()){
+ const row=mk('div',null,'row');row.append(mk('span',i?t.shop:t.erp),mk('b',v.length>4?v.length+' '+t.rows:v.join(' / ')||'—'));$('plot').append(row)
+ }}
+ const btn=$('scenario');btn.hidden=changes||(!prev&&r.category!=='mismatch');btn.textContent=prev?t.undo+' · '+prev.sku:t.preview+' → '+r.x[0];
+ btn.onclick=()=>{if(changes)return;if(prev){b=prev.b;selection=prev.sku;mode=prev.mode;prev=null}else{prev={b,sku:r.sku,mode};b=corrected(b,r);mode=0;selection=r.sku}records=check(a,b);$('shop').value=b;updated=false;render()};
+}
+function render(){
+ t=langPack[lang];document.documentElement.lang=lang;
+ document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t[n.dataset.t]);
+ for(let l of ['en','pl'])$(l).setAttribute('aria-pressed',String(l===lang));
+ $('sourceCount').textContent=(prev?t.changed:(a===sampleA&&b===sampleB?t.initial:t.custom))+'  /  '+[a,b].map(x=>x.trim().split(/\r?\n/).filter(v=>v.trim()).length-1).join(' + ')+' '+t.rows;
+ $('notice').dataset.ok=String(!changes&&!error);$('notice').textContent=error?error.src+' · '+t.line+' '+error.num+' — '+t[error.type]:changes?t.dirty:updated?t.apply:'';
+ $('export').disabled=changes;$('export').style.opacity=changes?'.45':'1';$('export').querySelector('span').textContent=t.download+(prev?' · '+t.changed:'');
+ fill('stats',...counts(records).map((v,i)=>{const box=mk('div',null,'tile');box.append(mk('h3',t.metrics[i]),mk('b',v.toLocaleString(lang)),mk('p',t.desc[i]));return box}));
+ const list=records.filter(r=>!mode||r.category===groups[mode]);
+ fill('filters',...t.filters.map((v,i)=>{let btn=mk('button',v);btn.setAttribute('aria-pressed',String(i===mode));btn.onclick=()=>{mode=i;selection='';render();$('filters').children[i].focus({preventScroll:true});$('rows').parentElement.parentElement.scrollTop=0};return btn}));
+ const top=mk('tr');t.cols.forEach(v=>top.append(mk('th',v)));fill('head',top);
+ if(!list.some(r=>r.sku===selection))selection=list[0]?.sku||'';
+ const fmt=v=>v.length>3?v.length+' '+t.rows:v.join(' / ')||'—';
+ fill('rows',...list.map((r,j)=>{
+ const tr=mk('tr');tr.dataset.id=r.sku;tr.className=r.sku===selection?'selected':'';
+ const left=mk('td'),btn=mk('button',r.sku,'sku');btn.setAttribute('aria-pressed',String(r.sku===selection));left.append(btn);
+ const end=mk('td');end.append(label(r));tr.append(left,mk('td',fmt(r.x)),mk('td',fmt(r.y)),mk('td',r.gap===null?'—':(r.gap>0?'+':'')+r.gap,r.gap>0?'plus':r.gap<0?'minus':''),end);
+ tr.onclick=()=>{selection=r.sku;render();if(window.innerWidth<=950){$('panel').focus();$('panel').scrollIntoView({block:'nearest'})}else $('rows').children[j].querySelector('button').focus({preventScroll:true})};
+ return tr
+ }));
+ if(!list.length){const tr=mk('tr'),cell=mk('td',t.none);cell.colSpan=5;tr.append(cell);fill('rows',tr)}
+ detail(list.find(r=>r.sku===selection));
+}
+function compare(reset=false){
+ const one=reset?sampleA:$('erp').value,two=reset?sampleB:$('shop').value;
+ try{const rr=check(one,two);records=rr;a=one;b=two;selection='';prev=null;changes=false;mode=0;error=null;updated=!reset;$('erp').value=a;$('shop').value=b}
+ catch(e){changes=true;error=e;updated=false}
+ render()
+}
+for(let l of ['pl','en'])$(l).onclick=()=>{lang=l;render()};
+for(let id of ['erp','shop'])$(id).oninput=()=>{changes=true;error=null;updated=false;render()};
+$('run').onclick=()=>compare();$('reset').onclick=()=>compare(true);
+$('export').onclick=()=>{if(changes)return;const url=URL.createObjectURL(new Blob([csv(records)],{type:'text/csv;charset=utf-8'}));let link=mk('a');link.href=url;link.download=prev?'stock-review-preview.csv':'stock-review.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1200)};
+compare(true);
+</script></body></html>

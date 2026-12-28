@@ -1,0 +1,72 @@
+[
+  {
+    "event": "FORM-01",
+    "source": "web form",
+    "slot": "09:00",
+    "result": "draft",
+    "reason": "mock slot held, no message sent"
+  },
+  {
+    "event": "FORM-01",
+    "source": "web form",
+    "slot": "09:00",
+    "result": "skip",
+    "reason": "duplicate event"
+  },
+  {
+    "event": "CALL-02",
+    "source": "missed call",
+    "slot": "09:30",
+    "result": "stop",
+    "reason": "no permission to contact"
+  },
+  {
+    "event": "FORM-03",
+    "source": "web form",
+    "slot": "10:00",
+    "result": "review",
+    "reason": "uncertain classification"
+  },
+  {
+    "event": "CALL-04",
+    "source": "missed call",
+    "slot": "09:00",
+    "result": "hold",
+    "reason": "request another time"
+  },
+  {
+    "event": "FORM-05",
+    "source": "web form",
+    "slot": "10:30",
+    "result": "reconcile",
+    "reason": "calendar response missing"
+  },
+  {
+    "event": "FORM-06",
+    "source": "web form",
+    "slot": "10:00",
+    "result": "route",
+    "reason": "support queue"
+  },
+  {
+    "event": "FORM-07",
+    "source": "web form",
+    "slot": "09:30",
+    "result": "draft",
+    "reason": "mock slot held, no message sent"
+  },
+  {
+    "event": "CALL-08",
+    "source": "missed call",
+    "slot": "10:00",
+    "result": "hold",
+    "reason": "existing lead already in progress"
+  },
+  {
+    "event": "FORM-05",
+    "source": "web form",
+    "slot": "10:00",
+    "result": "hold",
+    "reason": "changed payload on repeat"
+  }
+]
