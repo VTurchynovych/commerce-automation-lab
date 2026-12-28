@@ -3,7 +3,9 @@
 **Vladyslav Turchynovych** · E-commerce operations, ERP reconciliation and workflow testing  
 [LinkedIn](https://www.linkedin.com/in/vladyslav-turchynovych-65a797256/) · [Po polsku](#po-polsku)
 
-Two small, reproducible examples of how I approach operational exceptions. I use Codex and Claude Code in my work. These examples were prepared with AI assistance. All data is fictional. No company code, customer records, credentials or live connections are included.
+[Interactive portfolio](https://vladyslav-turchynovych-work.przemyslawlesinski.chatgpt.site/) · [Portfolio po polsku](https://vladyslav-turchynovych-work.przemyslawlesinski.chatgpt.site/?lang=pl)
+
+Reproducible examples of how I approach operational exceptions. I use Codex and Claude Code in my work. These examples were prepared with AI assistance. All data is fictional. No company code, customer records, credentials or live connections are included.
 
 ## Inventory reconciliation
 
@@ -30,6 +32,16 @@ Read the [ten outcomes](lead-results.json) or inspect the [n8n workflow](lead-ro
 
 The manual workflow uses simulated classification scores and calendar responses. It keeps state for one execution. It does not call an AI model, book appointments or send messages. The Code nodes have been tested offline in Node.js. Import and execution in n8n itself remain unverified. A live implementation would need shared persistent state, concurrency controls and a real calendar readback.
 
+## Bundle pricing, returns and shipping
+
+[Try the three cases](https://vladyslav-turchynovych-work.przemyslawlesinski.chatgpt.site/#lab) or inspect the decision rules in [rules.js](rules.js).
+
+* A €36 bundle of three €10 units with a €5 shipment and a 10% fee loses €2.60 before overheads and taxes. Set the price to €40 and the contribution becomes €1. Costs use integer cents.
+* A warehouse scan alone cannot close a return. The checklist tracks receipt, refund and credit note independently, including out-of-order events.
+* If the carrier times out, reconcile the original request. If dispatch is already confirmed, trace the package instead of requesting another label.
+
+These are simplified, entirely fictional exercises. They never issue a payment, label or live update.
+
 ## Run the checks
 
 Use a local copy of this repository with Node.js 20 or newer. No packages or API keys are needed. Read the source before running the checks. The scripts execute the local example code.
@@ -37,14 +49,17 @@ Use a local copy of this repository with Node.js 20 or newer. No packages or API
 ```sh
 node test-stock.cjs
 node test-routing.cjs
+node test-rules.cjs
 ```
 
 The stock test checks totals, malformed data, ambiguous records and the CSV report. The routing test covers ten example events and eleven boundary cases, including a simulated timeout. The sample checks read local files only.
 
 ## Po polsku
 
-W pracy z danymi produktowymi sprawdzam, co można bezpiecznie poprawić, a które przypadki wymagają decyzji człowieka. Oba przykłady korzystają z fikcyjnych danych.
+W pracy z danymi produktowymi sprawdzam, co można bezpiecznie poprawić, a które przypadki wymagają decyzji człowieka. Wszystkie przykłady korzystają z fikcyjnych danych.
 
 **Stany magazynowe.** Pobierz [plik demonstracyjny](stock.html), otwórz go w przeglądarce i wybierz PL. Wybierz BAG-02 i sprawdź podgląd korekty. Następnie otwórz POT-06. Dwa wiersze z tym samym SKU wymagają sprawdzenia magazynów, nawet gdy suma sztuk zgadza się ze sklepem.
 
 **Obsługa zapytań.** [Wyniki symulacji](lead-results.json) pokazują, jak odróżnić powtórzenie formularza od zmiany jego treści i jak zareagować na brak odpowiedzi kalendarza. Kod przetestowano lokalnie w Node.js. Import do n8n wymaga jeszcze sprawdzenia.
+
+**Cena zestawu, zwroty i nadania.** [Zmień dane w trzech symulacjach](https://vladyslav-turchynovych-work.przemyslawlesinski.chatgpt.site/?lang=pl#lab). Sprawdź wpływ liczby sztuk na wynik sprzedaży, brakujące potwierdzenia zwrotu i ryzyko dwukrotnego nadania tej samej paczki. Skrypt test-rules.cjs obejmuje 27 przypadków.
