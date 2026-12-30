@@ -30,7 +30,7 @@ Read the [ten outcomes](lead-results.json) or inspect the [n8n workflow](lead-ro
 | Lead already has a slot | Hold for review |
 | Calendar times out at 10:30 | Hold that slot and reconcile before retrying |
 
-The manual workflow uses simulated classification scores and calendar responses. It keeps state for one execution. It does not call an AI model, book appointments or send messages. The Code nodes have been tested offline in Node.js. Import and execution in n8n itself remain unverified. A live implementation would need shared persistent state, concurrency controls and a real calendar readback.
+The manual workflow uses simulated classification scores and calendar responses. It keeps state for one execution. It does not call an AI model, book appointments or send messages. I imported this file into an isolated n8n 2.50.22 instance and executed it manually under Node.js 24.22.3. All 10 output rows matched `lead-results.json`, including the two drafts, the repeat and the simulated timeout. To reproduce, import `lead-routing.json` locally, select **Execute workflow** and compare the last node with the expected rows. A live implementation would need shared persistent state, concurrency controls and a real calendar readback.
 
 ## Bundle pricing, returns and shipping
 
@@ -60,6 +60,6 @@ W pracy z danymi produktowymi sprawdzam, co można bezpiecznie poprawić, a któ
 
 **Stany magazynowe.** Pobierz [plik demonstracyjny](stock.html), otwórz go w przeglądarce i wybierz PL. Wybierz BAG-02 i sprawdź podgląd korekty. Następnie otwórz POT-06. Dwa wiersze z tym samym SKU wymagają sprawdzenia magazynów, nawet gdy suma sztuk zgadza się ze sklepem.
 
-**Obsługa zapytań.** [Wyniki symulacji](lead-results.json) pokazują, jak odróżnić powtórzenie formularza od zmiany jego treści i jak zareagować na brak odpowiedzi kalendarza. Kod przetestowano lokalnie w Node.js. Import do n8n wymaga jeszcze sprawdzenia.
+**Obsługa zapytań.** [Wyniki symulacji](lead-results.json) pokazują, jak odróżnić powtórzenie formularza od zmiany jego treści i jak zareagować na brak odpowiedzi kalendarza. Po imporcie do lokalnej instancji n8n 2.50.22 uruchomiłem scenariusz ręcznie. Wszystkie 10 wyników zgadza się z plikiem `lead-results.json`. Kalendarz i oceny klasyfikacji są symulowane.
 
 **Cena zestawu, zwroty i nadania.** [Zmień dane w trzech symulacjach](https://vladyslav-turchynovych-work.przemyslawlesinski.chatgpt.site/?lang=pl#lab). Sprawdź wpływ liczby sztuk na wynik sprzedaży, brakujące potwierdzenia zwrotu i ryzyko dwukrotnego nadania tej samej paczki. Skrypt test-rules.cjs obejmuje 27 przypadków.
